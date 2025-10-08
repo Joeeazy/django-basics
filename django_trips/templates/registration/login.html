@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100">
+
+    {% if form.errors %}
+    <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
+      🚨 You have entered an incorrect username or password.
+    </div>
+    {% endif %}
+
+    {% if next %}
+      {% if not user.is_authenticated %}
+        <h1 class="text-2xl font-bold mb-4 text-gray-800 text-center">Please login to view that page</h1>
+      {% else %}
+        <h1 class="text-2xl font-bold mb-4 text-gray-800 text-center">Please login</h1>
+      {% endif %}
+    {% endif %}
+
+    <div class="min-h-screen flex items-center justify-center">
+      <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+        <h2 class="text-center text-2xl font-bold text-gray-800 mb-6">Login</h2>
+
+        <form action="{% url 'login' %}" method="POST" class="space-y-5">
+          {% csrf_token %}
+
+          <!-- Username -->
+          <div>
+            <label for="id_username" class="block text-sm font-medium text-gray-700">Username</label>
+            <input type="text" name="username" id="id_username" 
+                   class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm 
+                          focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                   required>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="id_password" class="block text-sm font-medium text-gray-700">Password</label>
+            <input type="password" name="password" id="id_password" 
+                   class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm 
+                          focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                   required>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" 
+                  class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg shadow hover:bg-blue-700 transition">
+            Login
+          </button>
+
+          <input type="hidden" name="next" value="{{ next }}">
+        </form>
+
+        <p class="mt-4 text-center text-sm text-gray-600">
+            Do not have an account? 
+            <a href="{% url 'signup' %}" class="text-blue-600 hover:text-blue-800 font-medium">Signup here</a>
+          </p>
+      </div>
+    </div>
+  </body>
+</html>

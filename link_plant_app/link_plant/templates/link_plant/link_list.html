@@ -1,0 +1,61 @@
+{% extends 'link_plant/_base.html' %}
+
+{% block content %}
+<div class="overflow-x-auto mt-8">
+  <table class="min-w-full border border-gray-200 bg-white rounded-lg shadow-md">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Text</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">URL</th>
+        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Profile</th>
+        <th class="px-6 py-3 text-right text-sm font-semibold text-gray-700">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      {% for link in object_list %}
+      <tr class="hover:bg-gray-50 transition">
+        <!-- Text -->
+        <td class="px-6 py-3 text-gray-800 font-medium">
+          {{ link.text }}
+        </td>
+
+        <!-- URL -->
+        <td class="px-6 py-3">
+          <a href="{{ link.url }}" target="_blank" 
+             class="text-blue-600 hover:underline break-all">
+            {{ link.url }}
+          </a>
+        </td>
+
+        <!-- Profile -->
+        <td class="px-6 py-3 text-gray-600">
+          <a href="{% url 'profile' link.profile.slug %}" target="_blank">
+          {{ link.profile.name }}
+          </a>
+        </td>
+
+        <!-- Actions -->
+        <td class="px-6 py-3 text-right space-x-2">
+          <!-- Edit button -->
+          <a href="{% url 'link-update' link.id %}" 
+             class="px-3 py-1 text-sm rounded-md bg-green-500 text-white hover:bg-green-600 transition">
+            Edit
+          </a>
+          <!-- Delete button -->
+          <a href="{% url 'link-delete' link.id %}" 
+             class="px-3 py-1 text-sm rounded-md bg-red-500 text-white hover:bg-red-600 transition">
+            Delete
+          </a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4" class="px-6 py-4 text-center text-gray-500">
+          No links available. Add one above 👆
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

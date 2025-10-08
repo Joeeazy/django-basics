@@ -1,0 +1,24 @@
+{% extends "trips_app/_base.html" %}
+{% load tailwind_filters %}
+
+{% block title %}Add Note{% endblock title %}
+
+{% block content %}
+  <h2 class="text-xl font-semibold mb-6">Add a New Note</h2>
+
+  <form method="post" action="" enctype="multipart/form-data" class="space-y-4 bg-white p-6 rounded-lg shadow-md">
+    {% csrf_token %}
+    {{ form|crispy }}
+
+    <div class="flex gap-3">
+      <button type="submit" 
+              class="px-6 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition">
+        Save Note
+      </button>
+      <a href="{% url 'trip-list' %}" 
+         class="px-6 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400 transition">
+        Cancel
+      </a>
+    </div>
+  </form>
+{% endblock content %}

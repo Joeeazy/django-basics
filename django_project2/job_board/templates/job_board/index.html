@@ -1,0 +1,27 @@
+{% extends 'job_board/_base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-6 text-gray-800">Job Listings</h1>
+
+    <div class="grid gap-6 md:grid-cols-2">
+        {% for posting in job_postings %}
+        <a href="{% url 'job-details' posting.id %}" class="block">
+            <div class="bg-white rounded-lg shadow hover:shadow-lg transition p-5 border border-gray-200">
+                <p class="text-lg font-semibold text-blue-600 mb-2">
+                    {{ posting.title }}
+                </p>
+                <hr class="my-2">
+                <p class="text-gray-700"><span class="font-medium">Company:</span> {{ posting.company }}</p>
+                <p class="text-gray-700"><span class="font-medium">Salary:</span> Ksh {{ posting.salary|intcomma }}</p>
+
+                <p class="mt-4 text-sm font-medium text-blue-500 hover:underline">
+                    View Details →
+                </p>
+            </div>
+        </a>
+        {% endfor%}
+    </div>
+</div>
+{% endblock content %}

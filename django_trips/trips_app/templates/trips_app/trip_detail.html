@@ -1,0 +1,38 @@
+{% extends "trips_app/_base.html" %}
+
+{% block content %}
+<div class="p-6 bg-white rounded-lg shadow-md">
+    <h1 class="text-2xl font-bold mb-4">Trip Details</h1>
+
+    <p class="text-gray-700 mb-6">
+        <span class="font-semibold">Country:</span> {{ trip.country }} |
+        <span class="font-semibold">City:</span> {{ trip.city }}
+    </p>
+    <h2 class="text-xl font-semibold mb-3">Notes</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for note in notes %}
+        <a  href={% url 'note-detail' note.pk %} class="block bg-gray-50 rounded-lg shadow hover:shadow-md transition p-4">
+            {% if note.img %}
+            <img src="{{ note.img.url }}" alt="{{ note.name }}" class="w-full h-40 object-cover rounded-md mb-3">
+            {% else %}
+            <div class="w-full h-40 flex items-center justify-center bg-gray-200 text-gray-500 rounded-md mb-3">
+                No Image
+            </div>
+            {% endif %}
+
+            <p class="font-semibold text-lg">{{ note.name }}</p>
+            <p class="text-sm text-gray-600">Type: {{ note.get_type_display }}</p>
+            <p class="text-sm text-gray-600">Rating: ⭐ {{ note.rating }}/5</p>
+        </a>
+        {% empty %}
+        <p class="text-gray-500">No notes available for this trip yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="mt-6">
+        <a href="{% url 'note-create' %}" class="text-blue-600 hover:text-blue-800 font-medium">
+            + Add New Note
+        </a>
+    </div>
+</div>
+{% endblock %}

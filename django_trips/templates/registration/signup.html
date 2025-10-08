@@ -1,0 +1,42 @@
+{% load tailwind_filters %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100">
+    <div class="min-h-screen flex items-center justify-center">
+      <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+        <h1 class="text-center text-2xl font-bold text-gray-800 mb-6">Sign Up</h1>
+
+        {% if form.errors %}
+        <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
+          ⚠️ Please fix the errors below and try again.
+        </div>
+        {% endif %}
+
+        <form action="{% url 'signup' %}" method="POST" class="space-y-5">
+            {% csrf_token %}
+            {{ form|crispy }}
+          
+            <button type="submit" 
+                    class="w-full bg-green-600 text-white py-2 px-4 rounded-lg shadow hover:bg-green-700 transition">
+              Sign Up
+            </button>
+          </form>
+          
+
+        <p class="mt-4 text-center text-sm text-gray-600">
+          Already have an account? 
+          <a href="{% url 'login' %}" class="text-blue-600 hover:text-blue-800 font-medium">Login here</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{% extends 'job_board/_base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-6">
+    <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">{{ posting.title|title }}</h1>
+        
+        <ul class="space-y-2 text-gray-700">
+            <li><span class="font-medium">Company:</span> {{ posting.company|title }}</li>
+            <li><span class="font-medium">Salary:</span> Ksh {{ posting.salary|intcomma }}</li>
+            <li><span class="font-medium">Active?</span> 
+                {% if posting.is_active %}
+                    <span class="text-green-600 font-semibold">Yes</span>
+                {% else %}
+                    <span class="text-red-600 font-semibold">No</span>
+                {% endif %}
+            </li>
+        </ul>
+
+        <hr class="my-4">
+
+        <div class="prose max-w-none text-gray-700">
+            {{ posting.description }}
+        </div>
+    </div>
+</div>
+{% endblock content %}

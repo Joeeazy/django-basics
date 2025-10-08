@@ -1,0 +1,49 @@
+{% extends "trips_app/_base.html" %}
+
+{% block title %}All Notes{% endblock title %}
+
+{% block content %}
+<div class="p-6 bg-white rounded-lg shadow-md">
+    <h1 class="text-2xl font-bold mb-6">All Notes</h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for note in object_list %}
+        <div class="bg-gray-50 rounded-lg shadow hover:shadow-md transition p-4 flex flex-col justify-between">
+            
+            {% if note.img %}
+            <img src="{{ note.img.url }}" alt="{{ note.name }}" 
+                 class="w-full h-40 object-cover rounded-md mb-3">
+            {% else %}
+            <div class="w-full h-40 flex items-center justify-center bg-gray-200 text-gray-500 rounded-md mb-3">
+                No Image
+            </div>
+            {% endif %}
+
+            <div>
+                <h2 class="font-semibold text-lg">{{ note.name }}</h2>
+                <p class="text-sm text-gray-600">Trip: {{ note.trip.city }}, {{ note.trip.country }}</p>
+                <p class="text-sm text-gray-600">Type: {{ note.get_type_display }}</p>
+                <p class="text-sm text-gray-600">Rating: ⭐ {{ note.rating }}/5</p>
+            </div>
+
+            <!-- Action buttons at the bottom -->
+            <div class="flex justify-between items-center mt-4">
+                <a href="{% url 'note-detail' note.id %}" 
+                   class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                    View
+                </a>
+                <form method="post" action="{% url 'note-delete' note.id %}">
+                    {% csrf_token %}
+                    <button type="submit" 
+                            class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-gray-500">No notes available yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'bitly_app/_base.html' %}
+
+{% load tailwind_filters %}
+
+{% block content %}
+<div class="sm:w-3/4 md:w-1/2 mx-auto mt-12">
+    <div class="bg-white rounded-2xl shadow-md p-8">
+        <h2 class="text-2xl font-semibold text-center mb-6 text-gray-700">Add a New Link</h2>
+
+        <form action="" method="POST" class="space-y-4">
+            {% csrf_token %}
+            {{ form|crispy }}
+
+            <div class="flex justify-center">
+                <input 
+                    class="rounded-lg px-6 py-2 bg-green-500 text-white font-medium shadow hover:bg-green-600 hover:shadow-lg transition duration-200 cursor-pointer" 
+                    type="submit" 
+                    value="Add Link">
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

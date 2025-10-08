@@ -1,0 +1,13 @@
+{% extends 'movies_app/_base.html'%}
+
+<html>
+    <body>
+        {%block content %}
+        <h1>Scifi Movies</h1>
+
+        {%load static%}
+        <img style="width:500px" src="{% static 'movies_app/walking_dead.jpg' %}"  alt="Walking dead Banner"/>
+
+        {%endblock %}
+    </body>
+</html>

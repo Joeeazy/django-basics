@@ -1,0 +1,45 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>LinkPlant APP</title>
+  </head>
+  <body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+        <!-- Logo -->
+        <a href="/" class="text-2xl font-bold text-green-600 hover:text-green-700 transition">
+          LinkPlant
+        </a>
+
+        <!-- Navigation -->
+        <nav class="space-x-6 hidden sm:block">
+          <a href="{% url 'link-list' %}" class="text-gray-600 hover:text-green-600 font-medium">
+            My Links
+          </a>
+        </nav>
+
+        <!-- Add New Link Button -->
+        <a href="{% url 'link-create' %}" 
+           class="px-4 py-2 rounded-lg bg-green-500 text-white font-medium hover:bg-green-600 shadow transition">
+          + Add New Link
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl mx-auto p-6">
+      {% block content %}
+      {% endblock content %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-4 mt-10">
+      <div class="max-w-6xl mx-auto text-center text-sm text-gray-500">
+        © 2025 LinkPlant — All Rights Reserved
+      </div>
+    </footer>
+  </body>
+</html>

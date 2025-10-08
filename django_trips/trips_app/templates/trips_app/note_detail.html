@@ -1,0 +1,45 @@
+{% extends "trips_app/_base.html" %}
+
+{% block title %}Note Details{% endblock title %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-6">
+    <h1 class="text-2xl font-bold mb-4">{{ note.name }}</h1>
+
+    {% if note.img %}
+    <img src="{{ note.img.url }}" alt="{{ note.name }}" 
+         class="w-full h-64 object-cover rounded-md mb-4">
+    {% else %}
+    <div class="w-full h-64 flex items-center justify-center bg-gray-200 text-gray-500 rounded-md mb-4">
+        No Image Available
+    </div>
+    {% endif %}
+
+    <p class="text-gray-700 mb-2">
+        <span class="font-semibold">Trip:</span> 
+        <a href="{% url 'trip-detail' note.trip.id %}" class="text-blue-600 hover:text-blue-800">
+            {{ note.trip.city }}, {{ note.trip.country }}
+        </a>
+    </p>
+
+    <p class="text-gray-700 mb-2">
+        <span class="font-semibold">Type:</span> {{ note.get_type_display }}
+    </p>
+
+    <p class="text-gray-700 mb-2">
+        <span class="font-semibold">Rating:</span> ⭐ {{ note.rating }}/5
+    </p>
+
+    <p class="text-gray-700 mb-4">
+        <span class="font-semibold">Description:</span><br>
+        {{ note.description }}
+    </p>
+
+    <div class="mt-6 flex justify-between">
+        <a href="{% url 'trip-detail' note.trip.id %}" 
+           class="text-blue-600 hover:text-blue-800 font-medium">← Back to Trip</a>
+        <a href="{% url 'note-update' note.id %}"
+           class="text-yellow-600 hover:text-yellow-800 font-medium">✎ Edit Note</a>
+    </div>
+</div>
+{% endblock %}
